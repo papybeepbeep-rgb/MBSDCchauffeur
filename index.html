@@ -190,6 +190,11 @@
 #clients .cr2 .l2{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:5px}
 #clients .cr2 .vl{display:flex;align-items:center;gap:4px;color:var(--mu);font-size:15px;min-width:0}
 #clients .cr2 .vp{width:12px;height:12px;flex:none}
+#clients .cr2 .eqb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:9px}
+#clients .cr2 .eqb span{display:flex;align-items:center;justify-content:center;gap:5px;padding:7px 4px;border-radius:8px;font-size:15px;font-weight:700;min-width:0;white-space:nowrap;overflow:hidden}
+#clients .cr2 .eqb svg{width:18px;height:18px;flex:none}
+#clients .cr2 .eqb .by{background:#22b14c;color:#fff}
+#clients .cr2 .eqb .bn{background:var(--bd);color:var(--mu)}
 #clients .cr2 .dots{display:flex;gap:5px;flex:none}
 #clients .cr2 .dots i{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center}
 #clients .cr2 .dots svg{width:13px;height:13px}
@@ -481,8 +486,9 @@ const r=SRC.filter(x=>(!s||norm(x.n).includes(s)||norm(x.l).includes(s)||(x.ad&&
 CUR=r;
 N.textContent=r.length>1?t('rn').replace('{n}',r.length):(r.length===1?t('r1'):t('rn').replace('{n}',0));
 const dt=(ok,k,l)=>`<i class="${ok?'y':'x'}" title="${l}" aria-label="${l} : ${ok?t('yes'):t('no')}"><svg aria-hidden="true"><use href="#eqi-${k}"/></svg></i>`;
+const eb=(ok,k,l)=>`<span class="${ok?'by':'bn'}" aria-label="${l} : ${ok?t('yes'):t('no')}">${k==='t'?'WC':`<svg aria-hidden="true"><use href="#eqi-${k}"/></svg>${l}`}</span>`;
 const hh=x=>(x.o==='24h/24'&&x.f==='24h/24')?t('o24'):(x.o&&x.f?x.o+'–'+x.f:'');
-L.innerHTML=r.length?r.map((x,i)=>`<div class="cr cr2" data-i="${i}"><div class="l1"><b>${esc(x.n)}</b><span class="hr">${esc(hh(x))}</span></div><div class="l2"><span class="vl"><svg class="vp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="#EBBD1F"/></svg>${esc(x.l)}</span><span class="dots">${dt(x.t,'t',t('tt'))}${dt(x.c,'c',t('cc'))}${dt(x.d,'d',t('dd'))}</span></div></div>`).join(''):(SRC.length?'':'<div class="vide">Aucun site pour le moment</div>')}
+L.innerHTML=r.length?r.map((x,i)=>`<div class="cr cr2" data-i="${i}"><div class="l1"><b>${esc(x.n)}</b><span class="hr">${esc(hh(x))}</span></div><div class="l2"><span class="vl"><svg class="vp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="#EBBD1F"/></svg>${esc(x.l)}</span></div><div class="eqb">${eb(x.t,'t',t('tt'))}${eb(x.c,'c',t('cc'))}${eb(x.d,'d',t('dd'))}</div></div>`).join(''):(SRC.length?'':'<div class="vide">Aucun site pour le moment</div>')}
 L.addEventListener('click',e=>{const row=e.target.closest('.cr');if(!row)return;const x=CUR[+row.dataset.i];if(!x)return;CURX=x;
 $('detailName').innerHTML=esc(x.n)+' '+esc(x.l);$('detailBody').innerHTML=cardHTML(x);
 $('app').style.display='none';$('detail').style.display='block'});
